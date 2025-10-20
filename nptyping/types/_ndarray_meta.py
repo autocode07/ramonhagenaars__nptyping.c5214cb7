@@ -85,7 +85,6 @@ class _NDArrayMeta(SubscriptableType):
         if cls._shape == (Any, ...):
             return True
         if len(cls._shape) == 2 and cls._shape[1] is ...:
-            size = cls._shape[0]
             return all([s == size for s in shape])
         if len(shape) != len(cls._shape):
             return False
