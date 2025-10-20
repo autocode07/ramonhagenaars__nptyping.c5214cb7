@@ -13,9 +13,8 @@ class _Timedelta64Meta(type):
     __str__ = __repr__
 
     def __instancecheck__(cls, instance: Any) -> bool:
-        from nptyping.functions._get_type import get_type_timedelta64
-        timedelta_ = get_type_timedelta64(instance)
-        return issubclass(timedelta_, cls)
+        """TODO: Implement this function"""
+        return isinstance(instance, numpy.timedelta64)
 
     def __subclasscheck__(cls, subclass: type) -> bool:
         return Timedelta64 in get_mro(subclass)
