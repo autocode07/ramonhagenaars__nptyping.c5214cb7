@@ -31,12 +31,22 @@ class _NDArrayMeta(SubscriptableType):
     _type = ...  # type: Union[type, Literal[Any]]
 
     @property
-    def shape(cls) -> Tuple[int, ...]:
+    @property
+    def shape(cls) ->Tuple[int, ...]:
         """
         Return the shape as a tuple of ints.
         :return: the shape as a tuple of ints.
         """
-        return cls._shape
+        if cls._shape == (Any, ...):
+            return tuple()
+    
+        if len(cls._shape) == 2 and cls._shape[1] is ...:
+            # This represents n-dimensional arrays with same size, but we can't
+            # determine the exact shape without more context
+            return tuple()
+    
+        # Filter out Any values and return only concrete integers
+        return tuple(dim for dim in cls._shape if isinstance(dim, int))
 
     def __repr__(cls) -> str:
         shape_ = cls._shape
