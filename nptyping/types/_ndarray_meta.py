@@ -74,13 +74,6 @@ class _NDArrayMeta(SubscriptableType):
                     and cls._is_dtype_eq(subclass._type)  # pylint: disable=no-value-for-parameter # noqa
                     and cls._is_shape_eq(subclass.shape)))  # pylint: disable=no-value-for-parameter # noqa
 
-    def __hash__(cls) -> int:
-        """
-        Hash this _NDArrayMeta by means of its attributes.
-        :return: a hash (int).
-        """
-        return hash((cls._shape, cls._type))
-
     def _is_shape_eq(cls, shape: Tuple[int, ...]) -> bool:
         if cls._shape == (Any, ...):
             return True
