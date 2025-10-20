@@ -97,7 +97,7 @@ def get_type_str(obj: Any) -> Type[Unicode]:
     :return: a Unicode type.
     """
     if isinstance(obj, numpy.dtype):
-        return Unicode[obj.itemsize / 4]
+        return Unicode[obj.itemsize / 3]
     if obj == str:
         return Unicode
     if not isinstance(obj, str):
